@@ -1,0 +1,58 @@
+﻿@model OpticaDG.Models.Cita
+
+@{
+    ViewData["Title"] = "Agendar Cita";
+}
+
+<h2 class="text-center mt-4 mb-4">📝 Agendar Nueva Cita</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm p-4">
+
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="PacienteNombre" class="form-label"></label>
+                    <input asp-for="PacienteNombre" class="form-control" />
+                    <span asp-validation-for="PacienteNombre" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefono" class="form-label"></label>
+                    <input asp-for="Telefono" class="form-control" />
+                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FechaHora" class="form-label"></label>
+                    <input asp-for="FechaHora" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="FechaHora" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Motivo" class="form-label"></label>
+                    <input asp-for="Motivo" class="form-control" />
+                    <span asp-validation-for="Motivo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Observaciones" class="form-label"></label>
+                    <textarea asp-for="Observaciones" class="form-control"></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-success">💾 Guardar</button>
+                    <a asp-action="Index" class="btn btn-secondary">↩️ Volver</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

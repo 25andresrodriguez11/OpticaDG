@@ -1,0 +1,50 @@
+﻿/* ======== COLORES PRINCIPALES OPTICADG ======== */
+:root {
+    --color-primario: #0077cc;
+    --color-secundario: #00b4d8;
+    --color-oscuro: #023e8a;
+    --color-claro: #f8f9fa;
+    --color-borde: #d9d9d9;
+}
+
+/* ======== ESTILO GENERAL ======== */
+body {
+    background-color: var(--color-claro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ======== NAVBAR ======== */
+.navbar {
+    background-color: var(--color-oscuro) !important;
+}
+
+.nav-link, .navbar-brand {
+    color: white !important;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: var(--color-secundario) !important;
+    }
+
+/* ======== BOTONES ======== */
+.btn-primario {
+    background-color: var(--color-primario);
+    color: white;
+    border-radius: 6px;
+    padding: 10px 16px;
+    border: none;
+}
+
+    .btn-primario:hover {
+        background-color: var(--color-oscuro);
+    }
+
+/* ======== TARJETAS ======== */
+.card-custom {
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    padding: 20px;
+    background-color: white;
+}

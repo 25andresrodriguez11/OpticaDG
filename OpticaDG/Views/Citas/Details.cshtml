@@ -1,0 +1,41 @@
+﻿@model OpticaDG.Models.Cita
+
+@{
+    ViewData["Title"] = "Detalles de la Cita";
+}
+
+<h2 class="text-center mt-4 mb-4">🔍 Detalles de la Cita</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm p-4">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Paciente</dt>
+                <dd class="col-sm-8">@Model.PacienteNombre</dd>
+
+                <dt class="col-sm-4">Fecha y Hora</dt>
+                <dd class="col-sm-8">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-4">Teléfono</dt>
+                <dd class="col-sm-8">@Model.Telefono</dd>
+
+                <dt class="col-sm-4">Motivo</dt>
+                <dd class="col-sm-8">@Model.Motivo</dd>
+
+                <dt class="col-sm-4">Observaciones</dt>
+                <dd class="col-sm-8">@Model.Observaciones</dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">@Model.Estado</dd>
+            </dl>
+
+            <div class="text-end">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">✏️ Editar</a>
+                <a asp-action="Index" class="btn btn-secondary">↩️ Volver</a>
+            </div>
+
+        </div>
+    </div>
+</div>

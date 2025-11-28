@@ -1,0 +1,48 @@
+﻿@model OpticaDG.Models.Cita
+
+@{
+    ViewData["Title"] = "Eliminar Cita";
+}
+
+<h2 class="text-center mt-4 mb-4 text-danger fw-bold">🗑️ Eliminar Cita</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card shadow-lg border-0 p-4">
+
+            <div class="alert alert-danger text-center fw-bold mb-4">
+                ⚠️ ¿Está seguro de que desea eliminar esta cita?
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-4 fw-bold">👤 Paciente</dt>
+                <dd class="col-sm-8">@Model.PacienteNombre</dd>
+
+                <dt class="col-sm-4 fw-bold">📅 Fecha</dt>
+                <dd class="col-sm-8">@Model.FechaHora.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-4 fw-bold">⏰ Hora</dt>
+                <dd class="col-sm-8">@Model.FechaHora.ToString("HH:mm")</dd>
+
+                <dt class="col-sm-4 fw-bold">📝 Motivo</dt>
+                <dd class="col-sm-8">@Model.Motivo</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary px-4">
+                        ⬅️ Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-danger px-4">
+                        🗑️ Eliminar Cita
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
